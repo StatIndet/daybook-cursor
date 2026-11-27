@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="试用 Daybook 原来的网页光标，包括粒子时钟和 Liquid Loop。">
+  <title>Daybook 光标实验台</title>
+  <link rel="stylesheet" href="cursor.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="dist/cursor.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div>
+        <h1>Daybook <span>光标实验台</span></h1>
+        <p>移动鼠标，试试圆点、菱形、文本竖线和缩放取景框。</p>
+      </div>
+      <a href="https://github.com/StatIndet/daybook-cursor#readme">源码与使用方法</a>
+    </header>
+
+    <section class="workbench" aria-labelledby="workbench-title">
+      <header class="toolbar">
+        <h2 id="workbench-title">试用光标</h2>
+        <div class="options">
+          <label><input id="cursor-enabled" type="checkbox" checked autocomplete="off"> 自制光标</label>
+          <label><input id="clock-enabled" type="checkbox" checked autocomplete="off"> 粒子时钟</label>
+          <button id="liquid-toggle" type="button" aria-pressed="false">播放 Liquid Loop</button>
+        </div>
+      </header>
+      <div id="cursor-surface" class="surface">
+        <div class="clock-field">
+          <p>点击空白处唤出时钟。慢移跟随，快移散开。</p>
+        </div>
+        <div class="targets">
+          <section>
+            <h3>悬停与按压</h3>
+            <button id="hover-target" type="button" aria-pressed="false">试按按钮</button>
+          </section>
+          <section>
+            <h3><label for="sample-text">文本编辑</label></h3>
+            <input id="sample-text" type="text" value="选中或编辑这行文字">
+          </section>
+          <section class="zoom-target">
+            <h3>缩放取景框</h3>
+            <button id="zoom-example" type="button" data-cursor-zoom aria-label="缩放 Liquid Loop 图形" aria-pressed="false">
+              <img src="dist/liquid-loop.svg" alt="" width="280" height="280">
+            </button>
+          </section>
+        </div>
+      </div>
+      <p class="fallback">在宽度至少 961px、支持精细指针和悬停的窗口中可体验自制光标。系统开启减少动态效果时会使用原生光标。</p>
+    </section>
+
+    <footer>移自 Daybook · MIT</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "daybook-cursor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-cursor-motion.mjs && esbuild src/custom-cursor.ts --bundle --minify --target=es2020 --format=iife --global-name=DaybookCursor --outfile=dist/cursor.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

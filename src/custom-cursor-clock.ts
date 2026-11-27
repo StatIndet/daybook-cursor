@@ -57,7 +57,7 @@ export class IdleClockController {
     this.canvas.className = "daybook-cursor-clock";
     this.canvas.setAttribute("aria-hidden", "true");
     this.ctx = this.canvas.getContext("2d")!;
-    this.fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-mono");
+    this.fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--cursor-clock-font").trim() || '"Maple Mono CN Clock", ui-monospace, monospace';
     
     document.body.appendChild(this.canvas);
     
@@ -92,10 +92,10 @@ export class IdleClockController {
   }
 
   public updateColors() {
-    const computed = getComputedStyle(document.body);
-    this.colors.main = computed.getPropertyValue("--color-accent").trim() || "blue";
-    this.colors.text = computed.getPropertyValue("--color-text").trim() || "black";
-    this.colors.muted = computed.getPropertyValue("--color-muted").trim() || "gray";
+    const computed = getComputedStyle(this.canvas);
+    this.colors.main = computed.getPropertyValue("--cursor-accent").trim() || "#6750a4";
+    this.colors.text = computed.getPropertyValue("--cursor-ink").trim() || "#191723";
+    this.colors.muted = computed.getPropertyValue("--cursor-muted").trim() || "#595664";
   }
 
   private updateDateWords() {
@@ -119,7 +119,7 @@ export class IdleClockController {
 
   public start(x: number, y: number) {
     if (this.state === 'entering' || this.state === 'active') return;
-    document.dispatchEvent(new Event("daybook:code-font-needed"));
+    void document.fonts.load(`14px ${this.fontFamily}`, '0123456789 Sun Mon Tue Wed Thu Fri Sat Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').catch(() => {});
     this.updateTarget(x, y);
     
     // Reset inertia array to (0, 0) for the original whip effect
